@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Chocolate Day 💖</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="container"><br><hr>
+<a href="../index.html">⬅ Back to Home</a><hr><br>
+  <div class="name-box">
+    <input type="text" id="nameInput" placeholder="Enter Name 💕">
+    <button onclick="setName()">Set</button>
+  </div>
+
+  <p class="message" id="message">
+    Happy Chocolate Day 🍫💖 <br/>
+    Our friendship is sweet like chocolate 💕<br/>
+    — Arpan
+  </p>
+
+  <div class="chocolate-box">
+
+  <div class="choc" data-text="White Chocolate">🤍</div>
+  <div class="choc" data-text="Milk Chocolate">🍫</div>
+  <div class="choc" data-text="Truffle">💝</div>
+  <div class="choc" data-text="Dark Chocolate">🖤</div>
+
+
+    <div class="cover" onclick="playMusic()">Tap Me 💝</div>
+
+    <div class="label" id="label"></div>
+
+  </div>
+
+  <button class="share-btn" onclick="sharePage()">
+    Share 💌
+  </button>
+
+</div>
+
+
+<!-- Hearts Container -->
+<div class="hearts"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

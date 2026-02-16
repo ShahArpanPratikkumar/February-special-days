@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Valentine Bestie 💙</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #ff4b7d;
+            --light: #ffb3cc;
+            --dark: #2b0036;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--pink), var(--dark), var(--light));
+            background-size: 400% 400%;
+            animation: bg 12s ease infinite;
+            overflow: hidden;
+            color: white;
+        }
+
+        @keyframes bg {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        .wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 75, 125, 0.6);
+            display: none;
+            animation: fade 0.8s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .stickers {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 36px;
+            color: #ffd6e8;
+        }
+
+        h2 {
+            font-size: 17px;
+            margin: 8px 0;
+            color: #ffc1d6;
+        }
+
+        p {
+            font-size: 14.5px;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .btn {
+            background: linear-gradient(to right, var(--pink), var(--light));
+            border: none;
+            padding: 12px 26px;
+            border-radius: 25px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            margin: 8px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 15px var(--pink);
+        }
+
+        .sticker {
+            position: absolute;
+            font-size: 20px;
+            animation: fly 7s linear infinite;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-20vh) scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        @media(max-width:360px) {
+            h1 {
+                font-size: 30px
+            }
+
+            p {
+                font-size: 13px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="music" loop>
+        <source src="skyfull.mp3" type="audio/mpeg">
+    </audio>
+
+<a href="../index.html">⬅ Back to Home</a>
+    <div class="wrapper">
+      
+        <div class="page active" id="page1">
+
+            <div class="stickers">💙 🧸 🌟 💌</div>
+
+            <h1>Hello My Best Friend 😊</h1>
+
+            <p>
+                This small gift is made<br>
+                only for you 💙 <br> From Arpan 😊
+            </p>
+
+            <button class="btn" onclick="start()">Start 🎵</button>
+
+        </div>
+
+
+        <div class="page" id="page2">
+
+            <div class="stickers">😄 🤝 ⭐ 💕</div>
+
+            <h1>Happy Valentine 💖</h1>
+
+            <h2>My Best Friend Forever</h2>
+
+            <p>
+                Thank you for always listening 🎧<br>
+                Always supporting 🤗<br>
+                Always caring 💫<br><br>
+
+                Life is better with you 😊
+            </p>
+
+            <button class="btn" onclick="goPage(1)">⬅ Back</button>
+            <button class="btn" onclick="goPage(3)">Next ➡</button>
+
+        </div>
+
+
+        <!-- PAGE 3 -->
+        <div class="page" id="page3">
+
+            <div class="stickers">🎉 🌈 💗 💝</div>
+
+            <h1>Best Friends Forever 💙</h1>
+
+            <p>
+                No matter where life takes us,<br>
+                Our friendship will always stay 🤝<br><br>
+
+                Thanks for being
+                my amazing bestie ⭐😊
+            </p>
+
+            <button class="btn" onclick="goPage(2)">⬅ Back</button>
+            <button class="btn" onclick="surprise()">Final Surprise 🎁</button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const music = document.getElementById("music");
+        const pages = document.querySelectorAll(".page");
+
+        /* Start */
+        function start() {
+            music.play();
+            goPage(2);
+        }
+
+        /* Page Switch */
+        function goPage(n) {
+            pages.forEach(p => p.classList.remove("active"));
+            document.getElementById("page" + n).classList.add("active");
+        }
+
+        /* Surprise */
+        function surprise() {
+            alert("You are the best friend anyone could ask for 💙😊");
+        }
+
+        /* Floating Stickers */
+        const emojis = ["💙", "🧸", "🌟", "💌", "😄", "🤝", "⭐", "🥰", "💗", "🎉"];
+
+        function createSticker() {
+
+            const s = document.createElement("div");
+            s.className = "sticker";
+            s.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+            s.style.left = Math.random() * 100 + "vw";
+            s.style.fontSize = (Math.random() * 22 + 16) + "px";
+            s.style.animationDuration = (Math.random() * 3 + 5) + "s";
+
+            document.body.appendChild(s);
+
+            setTimeout(() => s.remove(), 7000);
+        }
+
+        setInterval(createSticker, 350);
+
+    </script>
+
+</body>
+
+</html>

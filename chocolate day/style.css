@@ -1,0 +1,205 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  padding:20px;
+  color:white;
+}
+
+/* Name Box */
+
+.name-box{
+  margin-bottom:15px;
+}
+
+.name-box input{
+  padding:8px;
+  border:none;
+  border-radius:6px;
+}
+
+.name-box button{
+  padding:8px 12px;
+  border:none;
+  border-radius:6px;
+  background:#ff2e63;
+  color:white;
+  cursor:pointer;
+}
+
+/* Message */
+
+.message{
+  font-size:1.2rem;
+  margin:20px 0;
+  line-height:1.5;
+}
+
+/* Chocolate Box */
+
+.chocolate-box{
+  width:260px;
+  height:260px;
+  background:#4b301b;
+  border-radius:15px;
+  position:relative;
+  margin:auto;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+/* Chocolates */
+
+/* Chocolate Grid */
+
+.chocolate-box{
+  width:260px;
+  height:260px;
+  background:#3a1f0f;
+  border-radius:15px;
+  padding:15px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  grid-template-rows:repeat(2,1fr);
+  gap:15px;
+  position:relative;
+  box-shadow:0 12px 30px rgba(0,0,0,.4);
+}
+
+/* Chocolate Pieces */
+
+.choc{
+  background:linear-gradient(145deg,#7a3e1d,#4b220a);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  cursor:pointer;
+  position:relative;
+  transition:all .3s ease;
+  box-shadow:
+    inset 2px 2px 5px rgba(255,255,255,.2),
+    inset -2px -2px 5px rgba(0,0,0,.4),
+    0 5px 12px rgba(0,0,0,.4);
+}
+
+/* Shine Effect */
+
+.choc::before{
+  content:"";
+  position:absolute;
+  top:5px;
+  left:5px;
+  width:40%;
+  height:40%;
+  background:rgba(255,255,255,.15);
+  border-radius:50%;
+}
+
+/* Hover Effect */
+
+.choc:hover{
+  transform:translateY(-6px) scale(1.05);
+  box-shadow:
+    0 10px 25px rgba(255,105,135,.7),
+    inset 2px 2px 5px rgba(255,255,255,.3);
+}
+
+
+
+/* Cover */
+
+.cover{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff4d4d;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:1.6rem;
+  border-radius:15px;
+  cursor:pointer;
+  transition:.6s;
+  transform-origin:top;
+}
+
+.chocolate-box:hover .cover{
+  transform:rotateX(160deg);
+}
+
+/* Label */
+
+.label{
+  position:absolute;
+  top:-35px;
+  width:100%;
+  text-align:center;
+  font-size:1.2rem;
+  font-weight:600;
+  color:#fff;
+  display:none;
+  text-shadow:0 2px 5px rgba(0,0,0,.5);
+}
+
+
+/* Share Button */
+
+.share-btn{
+  margin-top:20px;
+  padding:10px 18px;
+  border:none;
+  border-radius:20px;
+  background:#ff165d;
+  color:white;
+  cursor:pointer;
+}
+
+/* Hearts */
+
+.hearts span{
+  position:absolute;
+  color:#ff2e63;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-600px);
+    opacity:0;
+  }
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+  .chocolate-box{
+    width:230px;
+    height:230px;
+  }
+
+  .message{
+    font-size:1.1rem;
+  }
+
+}
